@@ -1,0 +1,20 @@
+{
+  "name": "movieshelf-cli",
+  "version": "1.0.0",
+  "description": "Sistema CLI para gerenciamento de locadora de filmes - Projeto SCTECH Back End Node",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
