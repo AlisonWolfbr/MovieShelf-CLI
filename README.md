@@ -4,7 +4,7 @@ Sistema de gerenciamento de uma pequena locadora de filmes, executado pelo termi
 
 > **Importante:** a aplicação mantém os dados em memória durante a execução. O banco PostgreSQL é um entregável independente para demonstrar modelagem, DDL, DML e consultas relacionais. **A aplicação não se conecta ao PostgreSQL.** A única comunicação externa da aplicação é com a Studio Ghibli API.
 
-**Estudante:** `PREENCHER COM O NOME DO(A) ESTUDANTE`
+**Estudante:** `Alison Luan Gomes`
 
 ## 1. Objetivo
 
