@@ -1,0 +1,58 @@
+digraph MovieShelfDER {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.65", ranksep="1.0", fontname="Arial", label="MovieShelf CLI - Diagrama Entidade-Relacionamento", labelloc=t, fontsize=20];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10, color="#475569", arrowsize=0.8];
+
+  diretores [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD BGCOLOR="#1E3A8A"><FONT COLOR="white"><B>DIRETORES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id : INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT">nome : VARCHAR(120) UNIQUE</TD></TR>
+      <TR><TD ALIGN="LEFT">criado_em : TIMESTAMP</TD></TR>
+    </TABLE>
+  >];
+
+  filmes [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD BGCOLOR="#1E3A8A"><FONT COLOR="white"><B>FILMES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id : INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT">api_id : UUID UNIQUE NULL</TD></TR>
+      <TR><TD ALIGN="LEFT">titulo : VARCHAR(180)</TD></TR>
+      <TR><TD ALIGN="LEFT">titulo_original : VARCHAR(180) NULL</TD></TR>
+      <TR><TD ALIGN="LEFT">ano_lancamento : SMALLINT</TD></TR>
+      <TR><TD ALIGN="LEFT">duracao_minutos : SMALLINT</TD></TR>
+      <TR><TD ALIGN="LEFT">nota : NUMERIC(5,2)</TD></TR>
+      <TR><TD ALIGN="LEFT">total_copias : INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT">copias_disponiveis : INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> diretor_id : INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT">criado_em : TIMESTAMP</TD></TR>
+    </TABLE>
+  >];
+
+  clientes [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD BGCOLOR="#166534"><FONT COLOR="white"><B>CLIENTES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id : INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT">nome : VARCHAR(140)</TD></TR>
+      <TR><TD ALIGN="LEFT">email : VARCHAR(160) UNIQUE</TD></TR>
+      <TR><TD ALIGN="LEFT">telefone : VARCHAR(30)</TD></TR>
+      <TR><TD ALIGN="LEFT">criado_em : TIMESTAMP</TD></TR>
+    </TABLE>
+  >];
+
+  locacoes [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD BGCOLOR="#92400E"><FONT COLOR="white"><B>LOCACOES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> id : INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> filme_id : INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> cliente_id : INTEGER</TD></TR>
+      <TR><TD ALIGN="LEFT">data_locacao : DATE</TD></TR>
+      <TR><TD ALIGN="LEFT">data_prevista_devolucao : DATE</TD></TR>
+      <TR><TD ALIGN="LEFT">data_devolucao : DATE NULL</TD></TR>
+    </TABLE>
+  >];
+
+  diretores -> filmes [label="1 : N\npossui"];
+  filmes -> locacoes [label="1 : N\nparticipa"];
+  clientes -> locacoes [label="1 : N\nrealiza"];
+}
